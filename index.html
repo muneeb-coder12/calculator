@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Calculator</title>
+    <link rel="stylesheet" href="assignment.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Student Result Calculator</h1>
+            <p>Enter student details and calculate result</p>
+        </div>
+
+        <form id="resultForm">
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName"
+                   placeholder="Enter student name" required>
+
+            <label for="english">English Marks (out of 100)</label>
+            <input type="number" id="english"
+                   min="0" max="100" step="1"
+                   placeholder="Enter English marks" required>
+
+            <label for="computer">Computer Marks (out of 100)</label>
+            <input type="number" id="computer"
+                   min="0" max="100" step="1"
+                   placeholder="Enter Computer marks" required>
+
+            <label for="mathematics">Mathematics Marks (out of 100)</label>
+            <input type="number" id="mathematics"
+                   min="0" max="100" step="1"
+                   placeholder="Enter Mathematics marks" required>
+
+            <button type="submit">Calculate Result</button>
+        </form>
+
+        <div id="result" class="result-card" hidden>
+            <h2>Student Result</h2>
+
+            <p><strong>Student Name:</strong>
+                <span id="showName"></span></p>
+
+            <p><strong>Total Marks:</strong>
+                <span id="showTotal"></span> / 300</p>
+
+            <p><strong>Percentage:</strong>
+                <span id="showPercentage"></span>%</p>
+
+            <p><strong>Grade:</strong>
+                <span id="showGrade"></span></p>
+
+            <p><strong>Status:</strong>
+                <span id="showStatus"></span></p>
+
+            <p><strong>Performance:</strong>
+                <span id="showMessage"></span></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+ <script>
+
+
+document.getElementById("resultForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("studentName").value.trim();
+    let english = Number(document.getElementById("english").value);
+    let computer = Number(document.getElementById("computer").value);
+    let mathematics = Number(document.getElementById("mathematics").value);
+
+    if (name === "") {
+        alert("Please enter student name.");
+        return;
+    }
+    if (
+        english < 0 || english > 100 ||
+        computer < 0 || computer > 100 ||
+        mathematics < 0 || mathematics > 100 ||
+        !Number.isInteger(english) ||
+        !Number.isInteger(computer) ||
+        !Number.isInteger(mathematics)
+    ) {
+        alert("Please enter whole-number marks between 0 and 100.");
+        return;
+    }
+
+    let total = english + computer + mathematics;
+    let percentage = (total / 300) * 100;
+
+    let grade;
+    let status;
+    let message;
+
+    
+    if (
+        english < 40 ||
+        computer < 40 ||
+        mathematics < 40
+    ) {
+        grade = "Fail";
+        status = "Fail";
+        message = "You must score at least 40 marks in every subject.";
+    }
+    else if (percentage >= 80) {
+        grade = "A Grade";
+        status = "Pass";
+        message = "Excellent performance! Keep it up.";
+    }
+    else if (percentage >= 70) {
+        grade = "B Grade";
+        status = "Pass";
+        message = "Very good performance!";
+    }
+    else if (percentage >= 60) {
+        grade = "C Grade";
+        status = "Pass";
+        message = "Good performance. Keep improving.";
+    }
+    else if (percentage >= 50) {
+        grade = "D Grade";
+        status = "Pass";
+        message = "You passed. Work harder next time.";
+    }
+    else {
+        grade = "Fail";
+        status = "Fail";
+        message = "You need to improve your marks.";
+    }
+
+    document.getElementById("showName").textContent = name;
+    document.getElementById("showTotal").textContent = total;
+    document.getElementById("showPercentage").textContent =
+        percentage.toFixed(2);
+    document.getElementById("showGrade").textContent = grade;
+    document.getElementById("showStatus").textContent = status;
+    document.getElementById("showMessage").textContent = message;
+
+    document.getElementById("result").hidden = false;
+});
+
+</script>
+
